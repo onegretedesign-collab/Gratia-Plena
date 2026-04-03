@@ -21,7 +21,23 @@ import {
   Layers,
   Search,
   MessageSquare,
-  Globe
+  Globe,
+  Quote,
+  ClipboardList,
+  Users,
+  GraduationCap,
+  BarChart3,
+  TrendingUp,
+  ThumbsUp,
+  MousePointer2,
+  FileText,
+  Magnet,
+  Star,
+  PenTool,
+  Layout,
+  Megaphone,
+  Code,
+  Video
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -96,7 +112,7 @@ const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => voi
               {navItems.map((item) => (
                 <button key={item.id} onClick={() => { onNavigate(item.id); setIsOpen(false); }} className={`text-2xl font-black uppercase tracking-tight text-left ${currentPage === item.id ? "text-brand-gold" : "text-brand-deep"}`}>{item.label}</button>
               ))}
-              <button onClick={() => { onNavigate("contato"); setIsOpen(false); }} className="bg-brand-deep text-brand-beige p-5 rounded-2xl text-center font-black uppercase tracking-widest text-lg">Fale Conosco</button>
+              <button onClick={() => { onNavigate("contato"); setIsOpen(false); }} className="bg-brand-deep text-brand-beige p-5 rounded-2xl text-left font-black uppercase tracking-widest text-lg">Fale Conosco</button>
             </div>
           </motion.div>
         )}
@@ -107,26 +123,35 @@ const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => voi
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-brand-deep">
+    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+      {/* Full Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src="https://i.postimg.cc/13791pm8/Banner-2.jpg" 
+          alt="Gratia Plena Banner" 
+          className="w-full h-full object-cover"
+          referrerPolicy="no-referrer"
+        />
+        {/* Dark Overlay for Readability */}
+        <div className="absolute inset-0 bg-brand-deep/60 backdrop-blur-[2px]"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-deep via-brand-deep/40 to-transparent"></div>
+      </div>
+
       {/* Dynamic Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
         <motion.div 
           animate={{ scale: [1, 1.1, 1], opacity: [0.05, 0.1, 0.05] }}
           transition={{ duration: 20, repeat: Infinity }}
           className="absolute -top-1/4 -left-1/4 w-[1000px] h-[1000px] bg-brand-gold rounded-full blur-[150px]"
         ></motion.div>
-        <div className="absolute inset-0 opacity-[0.03]" style={{ 
-          backgroundImage: 'url("https://www.transparenttextures.com/patterns/cubes.png")'
-        }}></div>
       </div>
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-16 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+        <div className="max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="lg:col-span-7"
           >
             <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold text-xs font-black uppercase tracking-[0.3em] mb-8">
               <Sparkles size={16} />
@@ -147,31 +172,6 @@ const Hero = () => {
               </button>
             </div>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.3 }}
-            className="lg:col-span-5 relative hidden lg:block"
-          >
-            <div className="relative z-10 rounded-[40px] overflow-hidden border-[12px] border-brand-beige/5 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)]">
-              <img 
-                src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" 
-                alt="Estratégia e Propósito" 
-                className="w-full h-[650px] object-cover contrast-[1.05] brightness-[0.9]"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-deep/80 via-transparent to-transparent"></div>
-            </div>
-            {/* Floating Badge */}
-            <motion.div 
-              animate={{ y: [0, -20, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -bottom-10 -left-10 w-48 h-48 bg-brand-gold rounded-full flex items-center justify-center p-6 text-center shadow-2xl border-8 border-brand-deep rotate-[-10deg]"
-            >
-              <span className="text-brand-deep font-display font-black text-lg leading-tight uppercase tracking-tighter">Comunicação que Transcende</span>
-            </motion.div>
-          </motion.div>
         </div>
       </div>
       
@@ -179,7 +179,7 @@ const Hero = () => {
       <motion.div 
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-brand-gold flex flex-col items-center gap-2 opacity-50"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-brand-gold flex flex-col items-center gap-2 opacity-50 z-20"
       >
         <span className="text-[10px] uppercase tracking-[0.5em] font-black">Scroll</span>
         <ChevronDown size={20} />
@@ -230,73 +230,147 @@ const Manifesto = () => {
 };
 
 const Services = () => {
-  const services = [
+  const categories = [
     {
-      title: "Posicionamento Estratégico",
-      desc: "Definição da alma da sua marca e como ela deve se apresentar ao mundo para atrair o público certo.",
-      icon: <Target className="text-brand-gold" size={40} />,
-      tags: ["Branding", "Consultoria", "DNA"]
+      title: "Intelligence",
+      image: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?q=80&w=2070&auto=format&fit=crop",
+      services: [
+        {
+          title: "Planejamento Estratégico",
+          desc: "Consultoria para o planejamento estratégico e posicionamento de instituições e empresas católicas.",
+          icon: <ClipboardList size={20} />
+        },
+        {
+          title: "Consultoria de Marketing",
+          desc: "Direcionamento estratégico para as ações de marketing e estruturação de equipes.",
+          icon: <Users size={20} />
+        },
+        {
+          title: "Capacitação e formações",
+          desc: "Cursos e treinamentos em marketing, inovação, transformação digital e gestão eclesial.",
+          icon: <GraduationCap size={20} />
+        },
+        {
+          title: "Gestão por dados",
+          desc: "Implementação de sistemas de acompanhamento com base em dados reais para decisões mais assertivas.",
+          icon: <BarChart3 size={20} />
+        },
+        {
+          title: "Growth Marketing",
+          desc: "Estratégia com foco no aumento de vendas, alcance e fidelização de público.",
+          icon: <TrendingUp size={20} />
+        }
+      ]
     },
     {
-      title: "Ecossistema Digital",
-      desc: "Criação e gestão de canais que trabalham em harmonia: Instagram, LinkedIn, Site e E-mail.",
-      icon: <Layers className="text-brand-gold" size={40} />,
-      tags: ["Social Media", "Web", "CRM"]
+      title: "Digital",
+      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop",
+      services: [
+        {
+          title: "Redes Sociais",
+          desc: "Planejamento, produção e gestão de conteúdos criativos e relevantes.",
+          icon: <ThumbsUp size={20} />
+        },
+        {
+          title: "Tráfego pago",
+          desc: "Criação, gestão e otimização de anúncios pagos em plataformas como Google e Meta Ads.",
+          icon: <MousePointer2 size={20} />
+        },
+        {
+          title: "Marketing de conteúdo",
+          desc: "Produção de textos e materiais que fortalecem a marca e melhoram o posicionamento digital.",
+          icon: <FileText size={20} />
+        },
+        {
+          title: "Inbound Marketing",
+          desc: "Estratégia para atrair, nutrir e manter o relacionamento com seu público.",
+          icon: <Magnet size={20} />
+        },
+        {
+          title: "Marketing de influência",
+          desc: "Ações com pessoas de referência no meio católico para ampliar sua mensagem.",
+          icon: <Star size={20} />
+        }
+      ]
     },
     {
-      title: "Design de Autoridade",
-      desc: "Identidade visual que transmite confiança imediata e eleva sua percepção de valor no mercado.",
-      icon: <Shield className="text-brand-gold" size={40} />,
-      tags: ["Logo", "Visual ID", "UI/UX"]
-    },
-    {
-      title: "Tráfego com Propósito",
-      desc: "Anúncios inteligentes que levam sua mensagem para quem realmente precisa do seu serviço.",
-      icon: <Search className="text-brand-gold" size={40} />,
-      tags: ["Ads", "SEO", "Growth"]
+      title: "Creativity",
+      image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop",
+      services: [
+        {
+          title: "Branding",
+          desc: "Desenvolvimento de identidade visual e posicionamento de marcas católicas.",
+          icon: <PenTool size={20} />
+        },
+        {
+          title: "Design",
+          desc: "Desenvolvimento de peças, projetos visuais e produtos com criatividade e senso estético.",
+          icon: <Layout size={20} />
+        },
+        {
+          title: "Campanhas",
+          desc: "Ações completas, integrando meios online e offline com estratégia e propósito.",
+          icon: <Megaphone size={20} />
+        },
+        {
+          title: "Desenvolvimento Web",
+          desc: "Criação de sites e e-commerces modernos, funcionais e alinhados à experiência do usuário.",
+          icon: <Code size={20} />
+        },
+        {
+          title: "Vídeos e animações",
+          desc: "Produções audiovisuais que transmitem sua mensagem com emoção, clareza e impacto.",
+          icon: <Video size={20} />
+        }
+      ]
     }
   ];
 
   return (
     <section id="serviços" className="py-32 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-          <div className="max-w-2xl">
-            <span className="text-brand-gold font-black uppercase tracking-[0.3em] text-sm mb-4 block">Nossas Soluções</span>
-            <h2 className="text-5xl md:text-6xl">Serviços que elevam sua <span className="italic text-brand-medium">presença</span>.</h2>
-          </div>
-          <p className="text-brand-deep/60 max-w-xs font-medium">
-            Desenvolvemos soluções personalizadas para profissionais que não aceitam o comum.
-          </p>
+        <div className="text-left mb-24">
+          <span className="text-brand-gold font-black uppercase tracking-[0.4em] text-sm mb-4 block">Soluções</span>
+          <h2 className="text-5xl md:text-6xl font-display font-black text-brand-deep">Nossos <span className="italic text-brand-gold">Serviços</span></h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {services.map((s, i) => (
+        <div className="grid lg:grid-cols-3 gap-16">
+          {categories.map((cat, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="p-12 rounded-[40px] bg-brand-beige group hover:bg-brand-deep transition-all duration-500 border border-brand-deep/5"
+              transition={{ delay: i * 0.2 }}
+              className="flex flex-col"
             >
-              <div className="flex justify-between items-start mb-10">
-                <div className="p-4 bg-white rounded-2xl shadow-sm group-hover:bg-brand-gold transition-colors">
-                  {s.icon}
-                </div>
-                <div className="flex gap-2">
-                  {s.tags.map(tag => (
-                    <span key={tag} className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-brand-deep/5 group-hover:bg-white/10 group-hover:text-brand-beige transition-colors">
-                      {tag}
-                    </span>
-                  ))}
+              {/* Category Header Image */}
+              <div className="relative h-48 mb-12 rounded-[40px] overflow-hidden group">
+                <img 
+                  src={cat.image} 
+                  alt={cat.title} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-brand-deep/40 flex items-center justify-center">
+                  <h3 className="text-4xl font-display font-black text-white tracking-widest uppercase">{cat.title}</h3>
                 </div>
               </div>
-              <h3 className="text-3xl mb-6 group-hover:text-brand-beige transition-colors">{s.title}</h3>
-              <p className="text-brand-deep/70 text-lg leading-relaxed mb-8 group-hover:text-brand-gray transition-colors">{s.desc}</p>
-              <button className="flex items-center gap-2 text-brand-gold font-black uppercase tracking-widest text-sm group-hover:text-brand-gold">
-                Saiba Mais <ArrowUpRight size={18} />
-              </button>
+
+              {/* Services List */}
+              <div className="space-y-10">
+                {cat.services.map((s, j) => (
+                  <div key={j} className="flex gap-5 group">
+                    <div className="w-12 h-12 rounded-2xl bg-brand-beige flex items-center justify-center text-brand-deep group-hover:bg-brand-gold group-hover:text-brand-deep transition-all duration-300 shrink-0 shadow-sm">
+                      {s.icon}
+                    </div>
+                    <div>
+                      <h4 className="text-lg font-black text-brand-deep mb-2 group-hover:text-brand-gold transition-colors">{s.title}</h4>
+                      <p className="text-sm text-brand-deep/60 leading-relaxed font-medium">{s.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>
@@ -332,9 +406,9 @@ const Methodology = () => {
   return (
     <section id="metodologia" className="py-32 bg-brand-deep text-brand-beige overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-24">
+        <div className="text-left mb-24">
           <h2 className="text-5xl md:text-7xl mb-6">Nossa <span className="text-brand-gold italic">Metodologia</span></h2>
-          <p className="text-brand-gray max-w-2xl mx-auto text-xl">Um processo estruturado para transformar propósito em resultados tangíveis.</p>
+          <p className="text-brand-gray max-w-2xl text-xl">Um processo estruturado para transformar propósito em resultados tangíveis.</p>
         </div>
 
         <div className="grid md:grid-cols-4 gap-12 relative">
@@ -348,7 +422,7 @@ const Methodology = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.2 }}
-              className="relative z-10 flex flex-col items-center text-center"
+              className="relative z-10 flex flex-col items-start text-left"
             >
               <div className="w-20 h-20 bg-brand-gold rounded-full flex items-center justify-center text-brand-deep font-display font-black text-2xl mb-8 shadow-[0_0_40px_rgba(184,134,11,0.3)]">
                 {step.num}
@@ -420,6 +494,76 @@ const Cases = () => {
   );
 };
 
+const Testimonials = () => {
+  const testimonials = [
+    {
+      name: "Dra. Maria Silva",
+      role: "Médica Dermatologista",
+      text: "A Gratia Plena transformou minha presença digital. Hoje, meus pacientes chegam até mim por causa da autoridade que construímos juntos.",
+      image: "https://images.unsplash.com/photo-1559839734-2b71f1536783?q=80&w=2070&auto=format&fit=crop"
+    },
+    {
+      name: "Pe. João Paulo",
+      role: "Diretor de Instituição",
+      text: "Uma equipe que entende nossos valores e sabe como traduzi-los para o mundo digital com técnica e reverência.",
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop"
+    },
+    {
+      name: "Ana Beatriz",
+      role: "Empreendedora",
+      text: "Estratégia que entrega resultados reais. Meu faturamento cresceu 40% após a implementação do novo ecossistema digital.",
+      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop"
+    }
+  ];
+
+  return (
+    <section className="py-32 bg-white">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="text-left mb-20">
+          <h2 className="text-4xl md:text-6xl font-display font-black text-brand-deep mb-6">
+            Vozes que <span className="text-brand-gold italic">Confiam</span>
+          </h2>
+          <p className="text-xl text-brand-medium max-w-2xl mx-auto">
+            Histórias de quem elevou sua marca com propósito e estratégia.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {testimonials.map((t, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1 }}
+              viewport={{ once: true }}
+              className="p-10 rounded-[40px] bg-brand-beige/30 border border-brand-deep/5 relative group hover:bg-brand-deep hover:text-brand-beige transition-all duration-500"
+            >
+              <div className="mb-8">
+                <Quote className="text-brand-gold w-12 h-12 opacity-50 group-hover:opacity-100 transition-opacity" />
+              </div>
+              <p className="text-lg leading-relaxed mb-10 italic">
+                "{t.text}"
+              </p>
+              <div className="flex items-center gap-4">
+                <img 
+                  src={t.image} 
+                  alt={t.name} 
+                  className="w-14 h-14 rounded-full object-cover border-2 border-brand-gold"
+                  referrerPolicy="no-referrer"
+                />
+                <div>
+                  <h4 className="font-black uppercase tracking-widest text-sm">{t.name}</h4>
+                  <p className="text-xs opacity-60 font-bold">{t.role}</p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const FAQ = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -441,7 +585,7 @@ const FAQ = () => {
   return (
     <section className="py-32 bg-white">
       <div className="max-w-3xl mx-auto px-4">
-        <h2 className="text-4xl md:text-5xl text-center mb-16">Perguntas Frequentes</h2>
+        <h2 className="text-4xl md:text-5xl text-left mb-16">Perguntas Frequentes</h2>
         <div className="space-y-4">
           {faqs.map((faq, i) => (
             <div key={i} className="border-b border-brand-deep/10">
@@ -475,14 +619,14 @@ const FAQ = () => {
 const CTA = () => {
   return (
     <section className="py-32 bg-brand-gold relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+      <div className="max-w-7xl mx-auto px-4 text-left relative z-10">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
         >
           <h2 className="text-5xl md:text-8xl text-brand-deep mb-10 leading-none tracking-tighter">Pronto para elevar <br/>sua comunicação?</h2>
-          <p className="text-brand-deep/80 text-2xl mb-12 max-w-2xl mx-auto font-medium">
+          <p className="text-brand-deep/80 text-2xl mb-12 max-w-2xl font-medium">
             Vamos construir juntos uma presença digital que reflete sua verdadeira essência.
           </p>
           <button className="px-12 py-6 bg-brand-deep text-brand-beige rounded-full font-black text-2xl hover:scale-105 transition-transform shadow-2xl">
@@ -574,12 +718,44 @@ const Footer = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
   );
 };
 
+const SEO_DATA: Record<string, { title: string; description: string }> = {
+  home: {
+    title: "Gratia Plena | Estratégia & Marketing Católico com Profundidade",
+    description: "Agência de marketing católico focada em elevar marcas com técnica, propósito e fé. Estratégias digitais com profundidade para o evangelho.",
+  },
+  sobre: {
+    title: "Nossa Essência | Gratia Plena",
+    description: "Conheça a história e os valores da Gratia Plena. Unimos princípios católicos à estratégia digital para servir à sua missão.",
+  },
+  servicos: {
+    title: "Nossas Soluções | Gratia Plena",
+    description: "Estratégias completas de Intelligence, Digital e Creativity para quem busca impacto e autoridade no mundo digital.",
+  },
+  contato: {
+    title: "Fale Conosco | Gratia Plena",
+    description: "Entre em contato com a Gratia Plena. Estamos prontos para ouvir sua história e elevar sua comunicação digital.",
+  },
+  metodologia: {
+    title: "Nosso Método | Gratia Plena",
+    description: "Conheça a metodologia da Gratia Plena: do diagnóstico à escala, com foco em resultados e fidelidade ao propósito.",
+  },
+};
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState("home");
 
-  // Scroll to top on page change
+  // Scroll to top and update SEO on page change
   useEffect(() => {
     window.scrollTo(0, 0);
+    
+    // Update SEO
+    const seo = SEO_DATA[currentPage] || SEO_DATA.home;
+    document.title = seo.title;
+    
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute("content", seo.description);
+    }
   }, [currentPage]);
 
   const renderPage = () => {
@@ -624,9 +800,9 @@ export default function App() {
             </section>
             <Services />
             <section className="py-24 bg-brand-deep text-brand-beige">
-              <div className="max-w-7xl mx-auto px-4 text-center">
+              <div className="max-w-7xl mx-auto px-4 text-left">
                 <h2 className="text-4xl mb-12">Precisa de algo personalizado?</h2>
-                <p className="text-xl text-brand-gray mb-12 max-w-2xl mx-auto">Desenvolvemos projetos sob medida para necessidades específicas de grandes profissionais.</p>
+                <p className="text-xl text-brand-gray mb-12 max-w-2xl">Desenvolvemos projetos sob medida para necessidades específicas de grandes profissionais.</p>
                 <button onClick={() => setCurrentPage("contato")} className="px-10 py-5 bg-brand-gold text-brand-deep rounded-full font-black uppercase tracking-widest">Solicitar Orçamento</button>
               </div>
             </section>
@@ -695,6 +871,7 @@ export default function App() {
             <Services />
             <Methodology />
             <Cases />
+            <Testimonials />
             <FAQ />
             <CTA />
           </>
