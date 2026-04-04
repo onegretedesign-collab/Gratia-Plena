@@ -41,7 +41,7 @@ import {
   Code,
   Video
 } from "lucide-react";
-import { useState, useEffect, MouseEvent } from "react";
+import { useState, useEffect, MouseEvent, FormEvent } from "react";
 
 const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => void, currentPage: string }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -132,7 +132,7 @@ const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => voi
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <section className="relative min-h-screen flex items-start pt-[10vh] md:pt-[12vh] overflow-hidden">
       {/* Full Background Image */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -158,15 +158,20 @@ const Hero = () => {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
+            className="flex flex-col items-start text-left min-h-[75vh] justify-between"
           >
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold text-[10px] font-black uppercase tracking-[0.3em] mb-6">
-              <Sparkles size={14} />
-              <span>Marketing com Alma & Estratégia</span>
+            <div>
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold text-[10px] font-black uppercase tracking-[0.3em] mb-8">
+                <Sparkles size={14} />
+                <span>Marketing com Alma & Estratégia</span>
+              </div>
+              
+              <h1 className="text-4xl md:text-6xl text-brand-beige leading-[0.95] tracking-tighter">
+                Elevar marcas com <span className="text-brand-gold italic font-serif">profundidade</span> e fé.
+              </h1>
             </div>
-            <h1 className="text-4xl md:text-6xl text-brand-beige mb-6 leading-[0.95] tracking-tighter">
-              Elevar marcas com <span className="text-brand-gold italic font-serif">profundidade</span> e fé.
-            </h1>
-            <p className="text-lg md:text-xl text-brand-gray mb-10 max-w-lg leading-relaxed font-medium">
+            
+            <p className="text-lg md:text-xl text-brand-gray leading-relaxed font-medium max-w-2xl">
               Onde o propósito encontra a técnica. Criamos estratégias digitais que não apenas vendem, mas servem a uma missão maior.
             </p>
           </motion.div>
@@ -196,7 +201,7 @@ const Manifesto = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-5xl md:text-7xl mb-10 leading-none">O Manifesto <br/><span className="text-brand-gold italic">Gratia Plena</span></h2>
+            <h2 className="text-5xl md:text-7xl mb-10 leading-none">Sobre nós <br/><span className="text-brand-gold italic">Gratia Plena</span></h2>
             <div className="w-24 h-1 bg-brand-gold mb-10"></div>
             <p className="text-2xl text-brand-medium font-bold leading-relaxed mb-8">
               "Não somos apenas uma agência. Somos um instrumento de serviço para quem busca a excelência com propósito."
@@ -712,6 +717,125 @@ const FAQ = () => {
   );
 };
 
+const ContactForm = () => {
+  const [formData, setFormData] = useState({
+    nome: "",
+    email: "",
+    assunto: "Estratégia Digital",
+    mensagem: ""
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const validate = () => {
+    const newErrors: Record<string, string> = {};
+    if (!formData.nome.trim()) newErrors.nome = "O nome é obrigatório.";
+    if (!formData.email.trim()) {
+      newErrors.email = "O e-mail é obrigatório.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "E-mail inválido.";
+    }
+    if (!formData.mensagem.trim()) newErrors.mensagem = "A mensagem é obrigatória.";
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (validate()) {
+      setIsSubmitting(true);
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      setIsSubmitting(false);
+      setIsSuccess(true);
+      setFormData({ nome: "", email: "", assunto: "Estratégia Digital", mensagem: "" });
+      setTimeout(() => setIsSuccess(false), 5000);
+    }
+  };
+
+  return (
+    <div className="bg-white p-12 rounded-[40px] shadow-xl border border-brand-deep/5">
+      {isSuccess ? (
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="text-center py-12"
+        >
+          <div className="w-20 h-20 bg-brand-gold/20 text-brand-gold rounded-full flex items-center justify-center mx-auto mb-6">
+            <CheckCircle2 size={40} />
+          </div>
+          <h3 className="text-2xl font-black text-brand-deep mb-4">Mensagem Enviada!</h3>
+          <p className="text-brand-deep/60">Obrigado pelo contato. Em breve nossa equipe entrará em contato com você.</p>
+        </motion.div>
+      ) : (
+        <form className="space-y-6" onSubmit={handleSubmit}>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="flex flex-col gap-2">
+              <label className="text-xs font-black uppercase tracking-widest text-brand-deep/50">Nome</label>
+              <input 
+                type="text" 
+                value={formData.nome}
+                onChange={(e) => setFormData({...formData, nome: e.target.value})}
+                className={`p-4 rounded-xl bg-brand-beige/50 border ${errors.nome ? 'border-red-500' : 'border-transparent'} focus:border-brand-gold outline-none transition-colors`} 
+                placeholder="Seu nome" 
+              />
+              {errors.nome && <span className="text-[10px] text-red-500 font-bold uppercase tracking-widest">{errors.nome}</span>}
+            </div>
+            <div className="flex flex-col gap-2">
+              <label className="text-xs font-black uppercase tracking-widest text-brand-deep/50">E-mail</label>
+              <input 
+                type="email" 
+                value={formData.email}
+                onChange={(e) => setFormData({...formData, email: e.target.value})}
+                className={`p-4 rounded-xl bg-brand-beige/50 border ${errors.email ? 'border-red-500' : 'border-transparent'} focus:border-brand-gold outline-none transition-colors`} 
+                placeholder="seu@email.com" 
+              />
+              {errors.email && <span className="text-[10px] text-red-500 font-bold uppercase tracking-widest">{errors.email}</span>}
+            </div>
+          </div>
+          <div className="flex flex-col gap-2">
+            <label className="text-xs font-black uppercase tracking-widest text-brand-deep/50">Assunto</label>
+            <select 
+              value={formData.assunto}
+              onChange={(e) => setFormData({...formData, assunto: e.target.value})}
+              className="p-4 rounded-xl bg-brand-beige/50 border border-transparent focus:border-brand-gold outline-none"
+            >
+              <option>Estratégia Digital</option>
+              <option>Identidade Visual</option>
+              <option>Gestão de Redes</option>
+              <option>Outros</option>
+            </select>
+          </div>
+          <div className="flex flex-col gap-2">
+            <label className="text-xs font-black uppercase tracking-widest text-brand-deep/50">Mensagem</label>
+            <textarea 
+              rows={4} 
+              value={formData.mensagem}
+              onChange={(e) => setFormData({...formData, mensagem: e.target.value})}
+              className={`p-4 rounded-xl bg-brand-beige/50 border ${errors.mensagem ? 'border-red-500' : 'border-transparent'} focus:border-brand-gold outline-none resize-none transition-colors`} 
+              placeholder="Como podemos ajudar?"
+            ></textarea>
+            {errors.mensagem && <span className="text-[10px] text-red-500 font-bold uppercase tracking-widest">{errors.mensagem}</span>}
+          </div>
+          <button 
+            disabled={isSubmitting}
+            className="w-full py-5 bg-brand-deep text-brand-beige rounded-xl font-black uppercase tracking-widest text-lg hover:bg-brand-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+          >
+            {isSubmitting ? (
+              <>
+                <div className="w-5 h-5 border-2 border-brand-beige/30 border-t-brand-beige rounded-full animate-spin"></div>
+                Enviando...
+              </>
+            ) : "Enviar Mensagem"}
+          </button>
+        </form>
+      )}
+    </div>
+  );
+};
+
 const CTA = ({ currentPage }: { currentPage: string }) => {
   const getWhatsAppMessage = () => {
     const base = "Olá! Vi o site da Gratia Plena e ";
@@ -960,34 +1084,7 @@ export default function App() {
                       </div>
                     </div>
                   </div>
-                  <div className="bg-white p-12 rounded-[40px] shadow-xl border border-brand-deep/5">
-                    <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="flex flex-col gap-2">
-                          <label className="text-xs font-black uppercase tracking-widest text-brand-deep/50">Nome</label>
-                          <input type="text" className="p-4 rounded-xl bg-brand-beige/50 border border-transparent focus:border-brand-gold outline-none" placeholder="Seu nome" />
-                        </div>
-                        <div className="flex flex-col gap-2">
-                          <label className="text-xs font-black uppercase tracking-widest text-brand-deep/50">E-mail</label>
-                          <input type="email" className="p-4 rounded-xl bg-brand-beige/50 border border-transparent focus:border-brand-gold outline-none" placeholder="seu@email.com" />
-                        </div>
-                      </div>
-                      <div className="flex flex-col gap-2">
-                        <label className="text-xs font-black uppercase tracking-widest text-brand-deep/50">Assunto</label>
-                        <select className="p-4 rounded-xl bg-brand-beige/50 border border-transparent focus:border-brand-gold outline-none">
-                          <option>Estratégia Digital</option>
-                          <option>Identidade Visual</option>
-                          <option>Gestão de Redes</option>
-                          <option>Outros</option>
-                        </select>
-                      </div>
-                      <div className="flex flex-col gap-2">
-                        <label className="text-xs font-black uppercase tracking-widest text-brand-deep/50">Mensagem</label>
-                        <textarea rows={4} className="p-4 rounded-xl bg-brand-beige/50 border border-transparent focus:border-brand-gold outline-none resize-none" placeholder="Como podemos ajudar?"></textarea>
-                      </div>
-                      <button className="w-full py-5 bg-brand-deep text-brand-beige rounded-xl font-black uppercase tracking-widest text-lg hover:bg-brand-medium transition-colors">Enviar Mensagem</button>
-                    </form>
-                  </div>
+                  <ContactForm />
                 </div>
               </div>
             </section>
