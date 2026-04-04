@@ -153,20 +153,20 @@ const Hero = () => {
       </div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-        <div className="max-w-3xl">
+        <div className="max-w-xl">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold text-xs font-black uppercase tracking-[0.3em] mb-8">
-              <Sparkles size={16} />
+            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold text-[10px] font-black uppercase tracking-[0.3em] mb-6">
+              <Sparkles size={14} />
               <span>Marketing com Alma & Estratégia</span>
             </div>
-            <h1 className="text-6xl md:text-8xl text-brand-beige mb-8 leading-[0.95] tracking-tighter">
+            <h1 className="text-4xl md:text-6xl text-brand-beige mb-6 leading-[0.95] tracking-tighter">
               Elevar marcas com <span className="text-brand-gold italic font-serif">profundidade</span> e fé.
             </h1>
-            <p className="text-xl md:text-2xl text-brand-gray mb-12 max-w-2xl leading-relaxed font-medium">
+            <p className="text-lg md:text-xl text-brand-gray mb-10 max-w-lg leading-relaxed font-medium">
               Onde o propósito encontra a técnica. Criamos estratégias digitais que não apenas vendem, mas servem a uma missão maior.
             </p>
           </motion.div>
@@ -515,17 +515,18 @@ const Cases = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-deep/95 backdrop-blur-xl"
+            className="fixed inset-0 z-[100] flex items-start justify-center p-4 bg-brand-deep/95 backdrop-blur-xl overflow-y-auto pt-20 md:pt-4"
             onClick={() => setSelectedIdx(null)}
           >
+            {/* Fixed Close Button for Mobile/Desktop */}
             <button 
-              className="absolute top-8 right-8 text-brand-beige hover:text-brand-gold transition-colors"
+              className="fixed top-6 right-6 z-[110] text-brand-beige hover:text-brand-gold transition-colors bg-brand-deep/50 p-2 rounded-full backdrop-blur-md border border-brand-beige/10"
               onClick={() => setSelectedIdx(null)}
             >
-              <X size={40} />
+              <X size={32} />
             </button>
 
-            <div className="max-w-5xl w-full grid md:grid-cols-2 gap-12 items-center" onClick={(e) => e.stopPropagation()}>
+            <div className="max-w-5xl w-full grid md:grid-cols-2 gap-12 items-center my-auto" onClick={(e) => e.stopPropagation()}>
               <div className="relative group">
                 <motion.img 
                   key={selectedIdx}
@@ -563,12 +564,23 @@ const Cases = () => {
                 <p className="text-xl text-brand-gray leading-relaxed mb-12">
                   {cases[selectedIdx].description}
                 </p>
-                <button 
-                  onClick={() => setSelectedIdx(null)}
-                  className="px-8 py-4 bg-brand-gold text-brand-deep rounded-full font-black uppercase tracking-widest text-sm"
-                >
-                  Fechar Projeto
-                </button>
+                <div className="flex flex-wrap gap-4">
+                  <a 
+                    href={`https://wa.me/5564984040957?text=${encodeURIComponent(`Olá! Tenho interesse em fechar um projeto como este: "${cases[selectedIdx].title}" (${cases[selectedIdx].category}).\n\nReferência: ${cases[selectedIdx].image}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setSelectedIdx(null)}
+                    className="px-8 py-4 bg-brand-gold text-brand-deep rounded-full font-black uppercase tracking-widest text-sm hover:bg-brand-beige transition-colors shadow-lg"
+                  >
+                    Fechar Projeto
+                  </a>
+                  <button 
+                    onClick={() => setSelectedIdx(null)}
+                    className="px-8 py-4 border-2 border-brand-gold text-brand-gold rounded-full font-black uppercase tracking-widest text-sm hover:bg-brand-gold hover:text-brand-deep transition-colors"
+                  >
+                    Voltar
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>
