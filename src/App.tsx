@@ -17,6 +17,8 @@ import {
   Menu,
   X,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Sparkles,
   Layers,
   Search,
@@ -39,7 +41,7 @@ import {
   Code,
   Video
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, MouseEvent } from "react";
 
 const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => void, currentPage: string }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -62,18 +64,13 @@ const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => voi
     <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled || currentPage !== "home" ? "bg-brand-beige/90 backdrop-blur-xl py-4 shadow-lg" : "bg-transparent py-6"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
-          <button onClick={() => onNavigate("home")} className="flex items-center gap-3 group">
-            <motion.div 
-              whileHover={{ rotate: 180 }}
-              transition={{ duration: 0.6 }}
-              className="w-12 h-12 bg-brand-deep rounded-full flex items-center justify-center shadow-inner"
-            >
-              <span className="text-brand-gold font-display font-black text-2xl">G</span>
-            </motion.div>
-            <div className="flex flex-col text-left">
-              <span className={`font-display font-black text-xl leading-none uppercase tracking-wider transition-colors ${scrolled || currentPage !== "home" ? "text-brand-deep" : "text-brand-beige"}`}>Gratia Plena</span>
-              <span className={`text-[10px] uppercase tracking-[0.3em] font-bold transition-colors ${scrolled || currentPage !== "home" ? "text-brand-medium" : "text-brand-gold"}`}>Estratégia & Marketing</span>
-            </div>
+          <button onClick={() => onNavigate("home")} className="flex items-center group">
+            <img 
+              src="https://i.postimg.cc/tg3rvxF2/Logo_Gratia_Plena_horizontal_Branca_sem_tagline.png" 
+              alt="Gratia Plena" 
+              className={`h-12 w-auto transition-all duration-300 ${scrolled || currentPage !== "home" ? "brightness-0 opacity-80" : ""}`}
+              referrerPolicy="no-referrer"
+            />
           </button>
           
           <div className="hidden md:flex items-center gap-10">
@@ -87,9 +84,14 @@ const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => voi
                 <span className={`absolute -bottom-1 left-0 h-0.5 bg-brand-gold transition-all ${currentPage === item.id ? "w-full" : "w-0 group-hover:w-full"}`}></span>
               </button>
             ))}
-            <button onClick={() => onNavigate("contato")} className="px-7 py-3 bg-brand-gold text-brand-deep rounded-full text-sm font-black uppercase tracking-widest hover:bg-brand-beige hover:shadow-xl transition-all border-2 border-brand-gold">
+            <a 
+              href={`https://wa.me/5564984040957?text=${encodeURIComponent("Olá! Vi o site da Gratia Plena e gostaria de agendar uma consultoria gratuita.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-7 py-3 bg-brand-gold text-brand-deep rounded-full text-sm font-black uppercase tracking-widest hover:bg-brand-beige hover:shadow-xl transition-all border-2 border-brand-gold"
+            >
               Fale Conosco
-            </button>
+            </a>
           </div>
 
           <div className="md:hidden">
@@ -100,7 +102,7 @@ const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => voi
         </div>
       </div>
 
-      <AnimatePresence>
+              <AnimatePresence>
         {isOpen && (
           <motion.div 
             initial={{ opacity: 0, height: 0 }}
@@ -112,7 +114,14 @@ const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => voi
               {navItems.map((item) => (
                 <button key={item.id} onClick={() => { onNavigate(item.id); setIsOpen(false); }} className={`text-2xl font-black uppercase tracking-tight text-left ${currentPage === item.id ? "text-brand-gold" : "text-brand-deep"}`}>{item.label}</button>
               ))}
-              <button onClick={() => { onNavigate("contato"); setIsOpen(false); }} className="bg-brand-deep text-brand-beige p-5 rounded-2xl text-left font-black uppercase tracking-widest text-lg">Fale Conosco</button>
+              <a 
+                href={`https://wa.me/5564984040957?text=${encodeURIComponent("Olá! Vi o site da Gratia Plena e gostaria de agendar uma consultoria gratuita.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-brand-deep text-brand-beige p-5 rounded-2xl text-left font-black uppercase tracking-widest text-lg"
+              >
+                Fale Conosco
+              </a>
             </div>
           </motion.div>
         )}
@@ -132,9 +141,6 @@ const Hero = () => {
           className="w-full h-full object-cover"
           referrerPolicy="no-referrer"
         />
-        {/* Dark Overlay for Readability */}
-        <div className="absolute inset-0 bg-brand-deep/60 backdrop-blur-[2px]"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-deep via-brand-deep/40 to-transparent"></div>
       </div>
 
       {/* Dynamic Background Elements */}
@@ -163,14 +169,6 @@ const Hero = () => {
             <p className="text-xl md:text-2xl text-brand-gray mb-12 max-w-2xl leading-relaxed font-medium">
               Onde o propósito encontra a técnica. Criamos estratégias digitais que não apenas vendem, mas servem a uma missão maior.
             </p>
-            <div className="flex flex-wrap gap-6">
-              <button className="px-10 py-5 bg-brand-gold text-brand-deep rounded-full font-black text-xl hover:scale-105 transition-transform flex items-center gap-3 shadow-2xl shadow-brand-gold/20">
-                Iniciar Jornada <ArrowUpRight size={24} />
-              </button>
-              <button className="px-10 py-5 border-2 border-brand-beige/30 text-brand-beige rounded-full font-bold text-xl hover:bg-brand-beige/10 transition-all backdrop-blur-sm">
-                Nosso Manifesto
-              </button>
-            </div>
           </motion.div>
         </div>
       </div>
@@ -438,23 +436,42 @@ const Methodology = () => {
 };
 
 const Cases = () => {
+  const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
+
   const cases = [
     {
-      title: "Dr. Gabriel Santos",
-      category: "Médico & Palestrante",
-      image: "https://images.unsplash.com/photo-1559839734-2b71f1536783?q=80&w=2070&auto=format&fit=crop"
+      title: "Criações que inspiram",
+      category: "Social Media",
+      image: "https://i.postimg.cc/W4zK9n24/Post-01.png",
+      description: "Estratégia de conteúdo focada em autoridade e conexão. Cada post é planejado para transmitir a essência da marca com clareza e propósito."
     },
     {
-      title: "Instituto Sophia",
-      category: "Educação Clássica",
-      image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=2070&auto=format&fit=crop"
+      title: "Criações que inspiram",
+      category: "Design",
+      image: "https://i.postimg.cc/wBMPWV6g/Post-02.png",
+      description: "Design que comunica sem ruídos. Identidade visual que une a estética clássica à modernidade digital, elevando a percepção de valor."
     },
     {
-      title: "Clínica Mater Dei",
-      category: "Saúde da Família",
-      image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop"
+      title: "Criações que inspiram",
+      category: "Estratégia",
+      image: "https://i.postimg.cc/TP1Sk9R1/Post-03.png",
+      description: "Planejamento estratégico que transforma seguidores em uma comunidade fiel. Foco em resultados reais e crescimento sustentável."
     }
   ];
+
+  const nextCase = (e: MouseEvent) => {
+    e.stopPropagation();
+    if (selectedIdx !== null) {
+      setSelectedIdx((selectedIdx + 1) % cases.length);
+    }
+  };
+
+  const prevCase = (e: MouseEvent) => {
+    e.stopPropagation();
+    if (selectedIdx !== null) {
+      setSelectedIdx((selectedIdx - 1 + cases.length) % cases.length);
+    }
+  };
 
   return (
     <section id="cases" className="py-32 bg-brand-beige">
@@ -472,6 +489,7 @@ const Cases = () => {
               key={i}
               whileHover={{ y: -15 }}
               className="group cursor-pointer"
+              onClick={() => setSelectedIdx(i)}
             >
               <div className="rounded-[32px] overflow-hidden mb-6 relative aspect-[4/5]">
                 <img 
@@ -490,6 +508,72 @@ const Cases = () => {
           ))}
         </div>
       </div>
+
+      <AnimatePresence>
+        {selectedIdx !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-deep/95 backdrop-blur-xl"
+            onClick={() => setSelectedIdx(null)}
+          >
+            <button 
+              className="absolute top-8 right-8 text-brand-beige hover:text-brand-gold transition-colors"
+              onClick={() => setSelectedIdx(null)}
+            >
+              <X size={40} />
+            </button>
+
+            <div className="max-w-5xl w-full grid md:grid-cols-2 gap-12 items-center" onClick={(e) => e.stopPropagation()}>
+              <div className="relative group">
+                <motion.img 
+                  key={selectedIdx}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  src={cases[selectedIdx].image} 
+                  alt={cases[selectedIdx].title} 
+                  className="w-full rounded-[40px] shadow-2xl"
+                  referrerPolicy="no-referrer"
+                />
+                
+                <div className="absolute inset-y-0 -left-6 -right-6 flex items-center justify-between pointer-events-none">
+                  <button 
+                    onClick={prevCase}
+                    className="w-12 h-12 bg-brand-gold text-brand-deep rounded-full flex items-center justify-center pointer-events-auto hover:bg-brand-beige transition-colors shadow-xl"
+                  >
+                    <ChevronLeft size={24} />
+                  </button>
+                  <button 
+                    onClick={nextCase}
+                    className="w-12 h-12 bg-brand-gold text-brand-deep rounded-full flex items-center justify-center pointer-events-auto hover:bg-brand-beige transition-colors shadow-xl"
+                  >
+                    <ChevronRight size={24} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="text-left">
+                <span className="text-brand-gold font-black uppercase tracking-[0.4em] text-sm mb-4 block">
+                  {cases[selectedIdx].category}
+                </span>
+                <h3 className="text-4xl md:text-5xl text-brand-beige mb-8 leading-tight">
+                  {cases[selectedIdx].title}
+                </h3>
+                <p className="text-xl text-brand-gray leading-relaxed mb-12">
+                  {cases[selectedIdx].description}
+                </p>
+                <button 
+                  onClick={() => setSelectedIdx(null)}
+                  className="px-8 py-4 bg-brand-gold text-brand-deep rounded-full font-black uppercase tracking-widest text-sm"
+                >
+                  Fechar Projeto
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
@@ -616,7 +700,23 @@ const FAQ = () => {
   );
 };
 
-const CTA = () => {
+const CTA = ({ currentPage }: { currentPage: string }) => {
+  const getWhatsAppMessage = () => {
+    const base = "Olá! Vi o site da Gratia Plena e ";
+    switch (currentPage) {
+      case "sobre":
+        return `${base}me identifiquei com a essência da marca. Gostaria de conversar sobre como elevar minha comunicação.`;
+      case "servicos":
+        return `${base}gostaria de saber mais sobre as soluções de Intelligence, Digital e Creativity.`;
+      case "metodologia":
+        return `${base}gostaria de entender como aplicar a metodologia de vocês no meu negócio.`;
+      default:
+        return `${base}gostaria de agendar uma consultoria gratuita para elevar minha marca.`;
+    }
+  };
+
+  const whatsappUrl = `https://wa.me/5564984040957?text=${encodeURIComponent(getWhatsAppMessage())}`;
+
   return (
     <section className="py-32 bg-brand-gold relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 text-left relative z-10">
@@ -629,9 +729,14 @@ const CTA = () => {
           <p className="text-brand-deep/80 text-2xl mb-12 max-w-2xl font-medium">
             Vamos construir juntos uma presença digital que reflete sua verdadeira essência.
           </p>
-          <button className="px-12 py-6 bg-brand-deep text-brand-beige rounded-full font-black text-2xl hover:scale-105 transition-transform shadow-2xl">
+          <a 
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-12 py-6 bg-brand-deep text-brand-beige rounded-full font-black text-2xl hover:scale-105 transition-transform shadow-2xl"
+          >
             Agendar Consultoria Gratuita
-          </button>
+          </a>
         </motion.div>
       </div>
       
@@ -649,14 +754,13 @@ const Footer = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-20 mb-24">
           <div className="lg:col-span-5">
-            <button onClick={() => onNavigate("home")} className="flex items-center gap-4 mb-10 text-left group">
-              <div className="w-16 h-16 bg-brand-deep rounded-full flex items-center justify-center shadow-xl group-hover:rotate-12 transition-transform">
-                <span className="text-brand-gold font-display font-black text-3xl">G</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display font-black text-3xl leading-none uppercase tracking-wider">Gratia Plena</span>
-                <span className="text-xs uppercase tracking-[0.4em] text-brand-medium font-bold">Estratégia & Marketing</span>
-              </div>
+            <button onClick={() => onNavigate("home")} className="flex items-center mb-10 text-left group">
+              <img 
+                src="https://i.postimg.cc/tg3rvxF2/Logo_Gratia_Plena_horizontal_Branca_sem_tagline.png" 
+                alt="Gratia Plena" 
+                className="h-16 w-auto brightness-0 opacity-80 transition-all group-hover:opacity-100"
+                referrerPolicy="no-referrer"
+              />
             </button>
             <p className="text-brand-deep/70 text-xl mb-10 leading-relaxed">
               Ajudamos profissionais liberais e pequenos negócios a construírem presenças digitais consistentes que geram resultados através do marketing como instrumento de serviço.
@@ -689,7 +793,7 @@ const Footer = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
                 </li>
                 <li className="flex items-center gap-3">
                   <MessageSquare size={18} className="text-brand-gold" />
-                  +55 (11) 99999-9999
+                  +55 (64) 98404-0957
                 </li>
               </ul>
             </div>
@@ -781,7 +885,14 @@ export default function App() {
                   <p className="text-lg text-brand-deep/70 leading-relaxed mb-8">
                     Não somos apenas técnicos; somos estrategistas que compartilham da sua visão de mundo. Cada projeto é tratado com a reverência que uma missão merece.
                   </p>
-                  <button onClick={() => setCurrentPage("contato")} className="px-8 py-4 bg-brand-gold text-brand-deep rounded-full font-black uppercase tracking-widest">Trabalhe Conosco</button>
+                  <a 
+                    href={`https://wa.me/5564984040957?text=${encodeURIComponent("Olá! Conheci a essência da Gratia Plena e gostaria de conversar sobre como podemos trabalhar juntos.")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block px-8 py-4 bg-brand-gold text-brand-deep rounded-full font-black uppercase tracking-widest"
+                  >
+                    Trabalhe Conosco
+                  </a>
                 </div>
               </div>
             </section>
@@ -803,7 +914,14 @@ export default function App() {
               <div className="max-w-7xl mx-auto px-4 text-left">
                 <h2 className="text-4xl mb-12">Precisa de algo personalizado?</h2>
                 <p className="text-xl text-brand-gray mb-12 max-w-2xl">Desenvolvemos projetos sob medida para necessidades específicas de grandes profissionais.</p>
-                <button onClick={() => setCurrentPage("contato")} className="px-10 py-5 bg-brand-gold text-brand-deep rounded-full font-black uppercase tracking-widest">Solicitar Orçamento</button>
+                <a 
+                  href={`https://wa.me/5564984040957?text=${encodeURIComponent("Olá! Vi as soluções da Gratia Plena e gostaria de solicitar um orçamento personalizado.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block px-10 py-5 bg-brand-gold text-brand-deep rounded-full font-black uppercase tracking-widest"
+                >
+                  Solicitar Orçamento
+                </a>
               </div>
             </section>
           </motion.div>
@@ -873,7 +991,7 @@ export default function App() {
             <Cases />
             <Testimonials />
             <FAQ />
-            <CTA />
+            <CTA currentPage={currentPage} />
           </>
         );
     }
