@@ -11,7 +11,6 @@ import {
   Zap, 
   Shield, 
   Heart, 
-  Mail, 
   Instagram, 
   Linkedin,
   Menu,
@@ -21,7 +20,6 @@ import {
   ChevronRight,
   Sparkles,
   Layers,
-  Search,
   MessageSquare,
   Globe,
   Quote,
@@ -39,9 +37,24 @@ import {
   Layout,
   Megaphone,
   Code,
-  Video
+  Video,
+  Check,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  Filter,
+  Search,
+  Calendar,
+  Phone,
+  Mail,
+  User,
+  Lock,
+  LogOut,
+  ExternalLink,
+  Trash2,
+  MoreVertical
 } from "lucide-react";
-import { useState, useEffect, MouseEvent, FormEvent } from "react";
+import React, { useState, useEffect, MouseEvent, FormEvent } from "react";
 
 const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => void, currentPage: string }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -84,14 +97,12 @@ const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => voi
                 <span className={`absolute -bottom-1 left-0 h-0.5 bg-brand-gold transition-all ${currentPage === item.id ? "w-full" : "w-0 group-hover:w-full"}`}></span>
               </button>
             ))}
-            <a 
-              href={`https://wa.me/5564984040957?text=${encodeURIComponent("Olá! Vi o site da Gratia Plena e gostaria de agendar uma consultoria gratuita.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button 
+              onClick={() => onNavigate("consultoria")}
               className="px-7 py-3 bg-brand-gold text-brand-deep rounded-full text-sm font-black uppercase tracking-widest hover:bg-brand-beige hover:shadow-xl transition-all border-2 border-brand-gold"
             >
               Fale Conosco
-            </a>
+            </button>
           </div>
 
           <div className="md:hidden">
@@ -114,14 +125,12 @@ const Navbar = ({ onNavigate, currentPage }: { onNavigate: (page: string) => voi
               {navItems.map((item) => (
                 <button key={item.id} onClick={() => { onNavigate(item.id); setIsOpen(false); }} className={`text-2xl font-black uppercase tracking-tight text-left ${currentPage === item.id ? "text-brand-gold" : "text-brand-deep"}`}>{item.label}</button>
               ))}
-              <a 
-                href={`https://wa.me/5564984040957?text=${encodeURIComponent("Olá! Vi o site da Gratia Plena e gostaria de agendar uma consultoria gratuita.")}`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button 
+                onClick={() => { onNavigate("consultoria"); setIsOpen(false); }}
                 className="bg-brand-deep text-brand-beige p-5 rounded-2xl text-left font-black uppercase tracking-widest text-lg"
               >
                 Fale Conosco
-              </a>
+              </button>
             </div>
           </motion.div>
         )}
@@ -756,7 +765,7 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="bg-white p-12 rounded-[40px] shadow-xl border border-brand-deep/5">
+    <div className="bg-white p-6 md:p-12 rounded-[32px] md:rounded-[40px] shadow-xl border border-brand-deep/5">
       {isSuccess ? (
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
@@ -770,8 +779,8 @@ const ContactForm = () => {
           <p className="text-brand-deep/60">Obrigado pelo contato. Em breve nossa equipe entrará em contato com você.</p>
         </motion.div>
       ) : (
-        <form className="space-y-6" onSubmit={handleSubmit}>
-          <div className="grid md:grid-cols-2 gap-6">
+        <form className="space-y-4 md:space-y-6" onSubmit={handleSubmit}>
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
             <div className="flex flex-col gap-2">
               <label className="text-xs font-black uppercase tracking-widest text-brand-deep/50">Nome</label>
               <input 
@@ -836,23 +845,7 @@ const ContactForm = () => {
   );
 };
 
-const CTA = ({ currentPage }: { currentPage: string }) => {
-  const getWhatsAppMessage = () => {
-    const base = "Olá! Vi o site da Gratia Plena e ";
-    switch (currentPage) {
-      case "sobre":
-        return `${base}me identifiquei com a essência da marca. Gostaria de conversar sobre como elevar minha comunicação.`;
-      case "servicos":
-        return `${base}gostaria de saber mais sobre as soluções de Intelligence, Digital e Creativity.`;
-      case "metodologia":
-        return `${base}gostaria de entender como aplicar a metodologia de vocês no meu negócio.`;
-      default:
-        return `${base}gostaria de agendar uma consultoria gratuita para elevar minha marca.`;
-    }
-  };
-
-  const whatsappUrl = `https://wa.me/5564984040957?text=${encodeURIComponent(getWhatsAppMessage())}`;
-
+const CTA = ({ currentPage, onNavigate }: { currentPage: string; onNavigate: (page: string) => void }) => {
   return (
     <section className="py-32 bg-brand-gold relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 text-left relative z-10">
@@ -865,14 +858,14 @@ const CTA = ({ currentPage }: { currentPage: string }) => {
           <p className="text-brand-deep/80 text-2xl mb-12 max-w-2xl font-medium">
             Vamos construir juntos uma presença digital que reflete sua verdadeira essência.
           </p>
-          <a 
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block px-12 py-6 bg-brand-deep text-brand-beige rounded-full font-black text-2xl hover:scale-105 transition-transform shadow-2xl"
+          <motion.button 
+            onClick={() => onNavigate("consultoria")}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="inline-block px-12 py-6 bg-brand-deep text-brand-beige rounded-full font-black text-2xl shadow-2xl transition-shadow hover:shadow-brand-deep/20"
           >
             Agendar Consultoria Gratuita
-          </a>
+          </motion.button>
         </motion.div>
       </div>
       
@@ -945,7 +938,23 @@ const Footer = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
         </div>
 
         <div className="pt-12 border-t border-brand-deep/10 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] text-brand-deep/40 font-black uppercase tracking-[0.3em]">
-          <span>© {new Date().getFullYear()} Gratia Plena Estratégia e Marketing.</span>
+          <button 
+            onClick={() => onNavigate("login")}
+            className="hover:text-brand-gold transition-colors cursor-default"
+          >
+            © {new Date().getFullYear()} Gratia Plena Estratégia e Marketing.
+          </button>
+          
+          <motion.button
+            onClick={() => onNavigate("login")}
+            whileHover={{ scale: 1.05, x: 5 }}
+            whileTap={{ scale: 0.95 }}
+            className="flex items-center gap-2 text-brand-deep/40 hover:text-brand-gold transition-colors font-black uppercase tracking-[0.2em] group"
+          >
+            <div className="w-1.5 h-1.5 rounded-full bg-brand-gold group-hover:animate-pulse" />
+            Dashboard
+          </motion.button>
+
           <div className="flex gap-8">
             <a href="#" className="hover:text-brand-gold transition-colors">Privacidade</a>
             <a href="#" className="hover:text-brand-gold transition-colors">Termos</a>
@@ -955,6 +964,469 @@ const Footer = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
         </div>
       </div>
     </footer>
+  );
+};
+
+interface ConsultoriaMessage {
+  id: string;
+  timestamp: string;
+  nome: string;
+  empresa: string;
+  email: string;
+  contato: string;
+  cidade: string;
+  nicho: string;
+  objetivos: string;
+  necessidades: string;
+  status: "novo" | "contatado" | "arquivado";
+}
+
+const Login = ({ onLogin }: { onLogin: () => void }) => {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const normalizedUser = username.trim().toLowerCase();
+    const normalizedPass = password.trim().toLowerCase();
+    
+    // Permitir "cheio de graça", "cheio de graca" ou "gratiaplena"
+    const isUserValid = normalizedUser === "cheio de graça" || 
+                        normalizedUser === "cheio de graca" || 
+                        normalizedUser === "gratiaplena";
+                        
+    // Permitir "gp123456" (independente de maiúsculas/minúsculas)
+    const isPassValid = normalizedPass === "gp123456";
+
+    if (isUserValid && isPassValid) {
+      onLogin();
+    } else {
+      setError("Credenciais inválidas. Tente novamente.");
+    }
+  };
+
+  return (
+    <section className="min-h-screen flex items-center justify-center bg-brand-beige px-4">
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="max-w-md w-full bg-white p-12 rounded-[40px] shadow-2xl border border-brand-deep/5"
+      >
+        <div className="text-center mb-10">
+          <div className="w-16 h-16 bg-brand-gold/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <Lock className="text-brand-gold" size={32} />
+          </div>
+          <h2 className="text-3xl font-black text-brand-deep uppercase tracking-tight">Área Restrita</h2>
+          <p className="text-brand-deep/40 text-xs font-bold uppercase tracking-widest mt-2">Acesso do Proprietário</p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-2">
+            <label className="text-[10px] font-black uppercase tracking-widest text-brand-deep/40 ml-1">Usuário</label>
+            <div className="relative">
+              <User className="absolute left-5 top-1/2 -translate-y-1/2 text-brand-deep/20" size={18} />
+              <input 
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required 
+                type="text" 
+                placeholder="Seu login" 
+                className="w-full pl-14 pr-6 py-4 rounded-2xl bg-brand-beige/30 border border-brand-deep/5 focus:outline-none focus:border-brand-gold transition-all font-medium" 
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <label className="text-[10px] font-black uppercase tracking-widest text-brand-deep/40 ml-1">Senha</label>
+            <div className="relative">
+              <Lock className="absolute left-5 top-1/2 -translate-y-1/2 text-brand-deep/20" size={18} />
+              <input 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required 
+                type="password" 
+                placeholder="••••••••" 
+                className="w-full pl-14 pr-6 py-4 rounded-2xl bg-brand-beige/30 border border-brand-deep/5 focus:outline-none focus:border-brand-gold transition-all font-medium" 
+              />
+            </div>
+          </div>
+
+          {error && (
+            <p className="text-red-500 text-xs font-bold uppercase tracking-widest text-center">{error}</p>
+          )}
+
+          <button 
+            type="submit" 
+            className="w-full py-5 bg-brand-deep text-brand-beige rounded-2xl font-black uppercase tracking-[0.2em] hover:bg-brand-medium transition-all shadow-xl"
+          >
+            Entrar no Dashboard
+          </button>
+        </form>
+      </motion.div>
+    </section>
+  );
+};
+
+const Dashboard = ({ onLogout }: { onLogout: () => void }) => {
+  const [messages, setMessages] = useState<ConsultoriaMessage[]>([]);
+  const [filter, setFilter] = useState<"todos" | "novo" | "contatado" | "arquivado">("todos");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate API delay for a robust loading feel
+    const timer = setTimeout(() => {
+      const stored = JSON.parse(localStorage.getItem("consultoria_messages") || "[]");
+      setMessages(stored);
+      setIsLoading(false);
+    }, 1200);
+    
+    return () => clearTimeout(timer);
+  }, []);
+
+  const updateStatus = (id: string, newStatus: ConsultoriaMessage["status"]) => {
+    const updated = messages.map(m => m.id === id ? { ...m, status: newStatus } : m);
+    setMessages(updated);
+    localStorage.setItem("consultoria_messages", JSON.stringify(updated));
+  };
+
+  const deleteMessage = (id: string) => {
+    if (confirm("Tem certeza que deseja excluir esta mensagem?")) {
+      const updated = messages.filter(m => m.id !== id);
+      setMessages(updated);
+      localStorage.setItem("consultoria_messages", JSON.stringify(updated));
+    }
+  };
+
+  const filteredMessages = messages.filter(m => {
+    const matchesFilter = filter === "todos" || m.status === filter;
+    const matchesSearch = 
+      m.nome.toLowerCase().includes(searchTerm.toLowerCase()) || 
+      m.empresa.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      m.email.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchesFilter && matchesSearch;
+  });
+
+  return (
+    <section className="min-h-screen bg-brand-beige pt-32 pb-24 px-4">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold text-[10px] font-black uppercase tracking-[0.2em] mb-4">
+              <Shield size={12} />
+              <span>Painel de Controle</span>
+            </div>
+            <h1 className="text-5xl md:text-7xl text-brand-deep leading-none tracking-tighter">Mensagens <span className="text-brand-gold italic">Recebidas</span></h1>
+          </div>
+          
+          <button 
+            onClick={onLogout}
+            className="flex items-center gap-2 text-brand-deep/40 hover:text-red-500 transition-colors font-black uppercase tracking-widest text-xs group"
+          >
+            <LogOut size={16} className="group-hover:translate-x-1 transition-transform" />
+            Sair do Painel
+          </button>
+        </div>
+
+        {/* Filters & Search */}
+        <div className="bg-white p-6 rounded-3xl shadow-xl border border-brand-deep/5 mb-8 flex flex-col md:flex-row gap-6 items-center justify-between">
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 w-full md:w-auto">
+            {(["todos", "novo", "contatado", "arquivado"] as const).map((f) => (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className={`px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${filter === f ? "bg-brand-gold text-brand-deep" : "bg-brand-beige/50 text-brand-deep/40 hover:bg-brand-beige"}`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+          
+          <div className="relative w-full md:w-96">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-deep/20" size={18} />
+            <input 
+              type="text" 
+              placeholder="Buscar por nome, empresa ou e-mail..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-12 pr-6 py-3 rounded-full bg-brand-beige/30 border border-brand-deep/5 focus:outline-none focus:border-brand-gold transition-all text-sm font-medium"
+            />
+          </div>
+        </div>
+
+        {/* Messages List */}
+        <div className="space-y-6">
+          {isLoading ? (
+            // Skeleton Loading State
+            Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="bg-white rounded-[32px] p-8 shadow-xl border border-brand-deep/5 animate-pulse">
+                <div className="flex flex-col lg:flex-row gap-8">
+                  <div className="lg:w-1/3 space-y-6">
+                    <div className="space-y-3">
+                      <div className="h-8 bg-brand-beige rounded-xl w-3/4"></div>
+                      <div className="h-4 bg-brand-beige rounded-lg w-1/2"></div>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="h-4 bg-brand-beige rounded-lg w-full"></div>
+                      <div className="h-4 bg-brand-beige rounded-lg w-full"></div>
+                      <div className="h-4 bg-brand-beige rounded-lg w-2/3"></div>
+                    </div>
+                  </div>
+                  <div className="lg:w-1/2 space-y-6 lg:border-l lg:border-brand-deep/5 lg:pl-8">
+                    <div className="h-4 bg-brand-beige rounded-lg w-1/4"></div>
+                    <div className="h-16 bg-brand-beige rounded-xl w-full"></div>
+                    <div className="h-16 bg-brand-beige rounded-xl w-full"></div>
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : filteredMessages.length > 0 ? (
+            filteredMessages.map((msg) => (
+              <motion.div 
+                layout
+                key={msg.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white rounded-[32px] p-8 shadow-xl border border-brand-deep/5 hover:border-brand-gold/30 transition-all group"
+              >
+                <div className="flex flex-col lg:flex-row gap-8">
+                  {/* Left: User Info */}
+                  <div className="lg:w-1/3 space-y-6">
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <h3 className="text-2xl font-black text-brand-deep leading-tight mb-1">{msg.nome}</h3>
+                        <p className="text-brand-gold font-bold text-sm italic">{msg.empresa}</p>
+                      </div>
+                      <div className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${msg.status === 'novo' ? 'bg-green-100 text-green-600' : msg.status === 'contatado' ? 'bg-blue-100 text-blue-600' : 'bg-gray-100 text-gray-500'}`}>
+                        {msg.status}
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 text-brand-deep/60 text-sm font-medium">
+                        <Mail size={16} className="text-brand-gold" />
+                        <a href={`mailto:${msg.email}`} className="hover:text-brand-gold transition-colors">{msg.email}</a>
+                      </div>
+                      <div className="flex items-center gap-3 text-brand-deep/60 text-sm font-medium">
+                        <Phone size={16} className="text-brand-gold" />
+                        <a href={`https://wa.me/${msg.contato.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold transition-colors flex items-center gap-2">
+                          {msg.contato}
+                          <ExternalLink size={12} />
+                        </a>
+                      </div>
+                      <div className="flex items-center gap-3 text-brand-deep/60 text-sm font-medium">
+                        <Globe size={16} className="text-brand-gold" />
+                        <span>{msg.cidade}</span>
+                      </div>
+                      <div className="flex items-center gap-3 text-brand-deep/60 text-sm font-medium">
+                        <Calendar size={16} className="text-brand-gold" />
+                        <span>{new Date(msg.timestamp).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Middle: Content */}
+                  <div className="lg:w-1/2 space-y-6 lg:border-l lg:border-brand-deep/5 lg:pl-8">
+                    <div>
+                      <h4 className="text-[10px] font-black uppercase tracking-widest text-brand-deep/30 mb-2">Nicho de Atuação</h4>
+                      <p className="text-brand-deep font-medium">{msg.nicho}</p>
+                    </div>
+                    <div>
+                      <h4 className="text-[10px] font-black uppercase tracking-widest text-brand-deep/30 mb-2">Objetivos</h4>
+                      <p className="text-brand-deep/80 text-sm leading-relaxed">{msg.objetivos}</p>
+                    </div>
+                    <div>
+                      <h4 className="text-[10px] font-black uppercase tracking-widest text-brand-deep/30 mb-2">Necessidades</h4>
+                      <p className="text-brand-deep/80 text-sm leading-relaxed">{msg.necessidades}</p>
+                    </div>
+                  </div>
+
+                  {/* Right: Actions */}
+                  <div className="lg:w-auto flex lg:flex-col gap-3 justify-end lg:justify-start lg:pl-8 lg:border-l lg:border-brand-deep/5">
+                    <button 
+                      onClick={() => updateStatus(msg.id, "contatado")}
+                      className="p-3 bg-blue-50 text-blue-600 rounded-2xl hover:bg-blue-100 transition-colors title='Marcar como Contatado'"
+                    >
+                      <Check size={20} />
+                    </button>
+                    <button 
+                      onClick={() => updateStatus(msg.id, "arquivado")}
+                      className="p-3 bg-gray-50 text-gray-500 rounded-2xl hover:bg-gray-100 transition-colors title='Arquivar'"
+                    >
+                      <Zap size={20} />
+                    </button>
+                    <button 
+                      onClick={() => deleteMessage(msg.id)}
+                      className="p-3 bg-red-50 text-red-500 rounded-2xl hover:bg-red-100 transition-colors title='Excluir'"
+                    >
+                      <Trash2 size={20} />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            ))
+          ) : (
+            <div className="text-center py-24 bg-white rounded-[40px] border border-dashed border-brand-deep/10">
+              <div className="w-20 h-20 bg-brand-beige/50 rounded-full flex items-center justify-center mx-auto mb-6">
+                <MessageSquare className="text-brand-deep/20" size={40} />
+              </div>
+              <h3 className="text-2xl font-black text-brand-deep mb-2 uppercase tracking-tight">Nenhuma mensagem encontrada</h3>
+              <p className="text-brand-deep/40 font-medium">Aguarde novos contatos ou tente um filtro diferente.</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const ConsultoriaForm = ({ onBack }: { onBack: () => void }) => {
+  const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus("loading");
+    
+    const formData = new FormData(e.currentTarget);
+    const newMessage: ConsultoriaMessage = {
+      id: Math.random().toString(36).substring(2, 9),
+      timestamp: new Date().toISOString(),
+      nome: formData.get("nome") as string,
+      empresa: formData.get("empresa") as string,
+      email: formData.get("email") as string,
+      contato: formData.get("contato") as string,
+      cidade: formData.get("cidade") as string,
+      nicho: formData.get("nicho") as string,
+      objetivos: formData.get("objetivos") as string,
+      necessidades: formData.get("necessidades") as string,
+      status: "novo"
+    };
+
+    // Save to localStorage
+    const existingMessages = JSON.parse(localStorage.getItem("consultoria_messages") || "[]");
+    localStorage.setItem("consultoria_messages", JSON.stringify([newMessage, ...existingMessages]));
+
+    // Simulate API call
+    setTimeout(() => {
+      setStatus("success");
+    }, 1500);
+  };
+
+  if (status === "success") {
+    return (
+      <section className="min-h-screen flex items-center justify-center bg-brand-beige px-4">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="max-w-md w-full bg-white p-8 md:p-12 rounded-[32px] md:rounded-[40px] shadow-2xl text-center border border-brand-deep/5"
+        >
+          <div className="w-16 h-16 md:w-20 md:h-20 bg-brand-gold/20 rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8">
+            <Check className="text-brand-gold" size={32} />
+          </div>
+          <h2 className="text-2xl md:text-3xl font-black text-brand-deep mb-4 uppercase tracking-tight">Solicitação Enviada</h2>
+          <p className="text-brand-deep/60 mb-8 md:mb-10 font-medium text-sm md:text-base">
+            Recebemos seus dados. Nossa equipe analisará seu perfil e entrará em contato em breve para agendar sua consultoria.
+          </p>
+          <button 
+            onClick={onBack}
+            className="w-full py-4 md:py-5 bg-brand-deep text-brand-beige rounded-2xl font-black uppercase tracking-widest hover:bg-brand-medium transition-all text-sm md:text-base"
+          >
+            Voltar ao Início
+          </button>
+        </motion.div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="min-h-screen pt-32 md:pt-40 pb-16 md:pb-24 bg-brand-beige px-4">
+      <div className="max-w-3xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative"
+        >
+          <button 
+            onClick={onBack}
+            className="absolute -top-12 md:-top-20 left-0 flex items-center gap-2 text-brand-deep/40 hover:text-brand-gold transition-colors font-black uppercase tracking-widest text-[10px] md:text-xs group"
+          >
+            <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
+            Voltar
+          </button>
+
+          <div className="text-center mb-10 md:mb-16">
+            <h1 className="text-4xl md:text-7xl text-brand-deep mb-4 md:mb-6 leading-none tracking-tighter">Agendar <span className="text-brand-gold italic">Consultoria</span></h1>
+            <p className="text-lg md:text-xl text-brand-medium font-medium max-w-xl mx-auto px-4">
+              Preencha os detalhes abaixo para que possamos entender melhor sua necessidade e preparar uma análise estratégica.
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="bg-white p-6 md:p-12 rounded-[32px] md:rounded-[40px] shadow-2xl border border-brand-deep/5 space-y-6 md:space-y-8">
+            <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-brand-deep/40 ml-1">Nome Completo</label>
+                <input name="nome" required type="text" placeholder="Como podemos te chamar?" className="w-full px-5 md:px-6 py-3 md:py-4 rounded-2xl bg-brand-beige/30 border border-brand-deep/5 focus:outline-none focus:border-brand-gold transition-all font-medium text-sm md:text-base" />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-brand-deep/40 ml-1">Nome da Empresa / Projeto</label>
+                <input name="empresa" required type="text" placeholder="Sua marca ou negócio" className="w-full px-5 md:px-6 py-3 md:py-4 rounded-2xl bg-brand-beige/30 border border-brand-deep/5 focus:outline-none focus:border-brand-gold transition-all font-medium text-sm md:text-base" />
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-brand-deep/40 ml-1">E-mail Profissional</label>
+                <input name="email" required type="email" placeholder="seu@email.com" className="w-full px-5 md:px-6 py-3 md:py-4 rounded-2xl bg-brand-beige/30 border border-brand-deep/5 focus:outline-none focus:border-brand-gold transition-all font-medium text-sm md:text-base" />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-brand-deep/40 ml-1">WhatsApp / Contato</label>
+                <input name="contato" required type="tel" placeholder="(00) 00000-0000" className="w-full px-5 md:px-6 py-3 md:py-4 rounded-2xl bg-brand-beige/30 border border-brand-deep/5 focus:outline-none focus:border-brand-gold transition-all font-medium text-sm md:text-base" />
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-brand-deep/40 ml-1">Cidade / Estado</label>
+                <input name="cidade" required type="text" placeholder="Onde você está localizado?" className="w-full px-5 md:px-6 py-3 md:py-4 rounded-2xl bg-brand-beige/30 border border-brand-deep/5 focus:outline-none focus:border-brand-gold transition-all font-medium text-sm md:text-base" />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-brand-deep/40 ml-1">Nicho de Atuação</label>
+                <input name="nicho" required type="text" placeholder="Ex: Saúde, Educação, Comércio..." className="w-full px-5 md:px-6 py-3 md:py-4 rounded-2xl bg-brand-beige/30 border border-brand-deep/5 focus:outline-none focus:border-brand-gold transition-all font-medium text-sm md:text-base" />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-widest text-brand-deep/40 ml-1">O que você pensa em fazer? (Seus Objetivos)</label>
+              <textarea name="objetivos" required rows={4} placeholder="Descreva brevemente o que você busca alcançar no digital..." className="w-full px-5 md:px-6 py-3 md:py-4 rounded-2xl bg-brand-beige/30 border border-brand-deep/5 focus:outline-none focus:border-brand-gold transition-all font-medium resize-none text-sm md:text-base"></textarea>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-widest text-brand-deep/40 ml-1">O que mais você precisa hoje?</label>
+              <textarea name="necessidades" required rows={4} placeholder="Quais são suas maiores dores ou necessidades atuais?" className="w-full px-5 md:px-6 py-3 md:py-4 rounded-2xl bg-brand-beige/30 border border-brand-deep/5 focus:outline-none focus:border-brand-gold transition-all font-medium resize-none text-sm md:text-base"></textarea>
+            </div>
+
+            <button 
+              disabled={status === "loading"}
+              type="submit" 
+              className="w-full py-5 md:py-6 bg-brand-deep text-brand-beige rounded-2xl font-black uppercase tracking-[0.1em] md:tracking-[0.2em] hover:bg-brand-medium transition-all shadow-xl flex items-center justify-center gap-3 disabled:opacity-70 text-sm md:text-base"
+            >
+              {status === "loading" ? (
+                <div className="w-6 h-6 border-4 border-brand-beige/30 border-t-brand-beige rounded-full animate-spin"></div>
+              ) : (
+                <>
+                  Solicitar Consultoria Gratuita
+                  <ArrowRight size={20} />
+                </>
+              )}
+            </button>
+
+            <p className="text-center text-[10px] text-brand-deep/30 font-bold uppercase tracking-widest">
+              Sua privacidade é sagrada. Seus dados estão seguros conosco.
+            </p>
+          </form>
+        </motion.div>
+      </div>
+    </section>
   );
 };
 
@@ -979,10 +1451,55 @@ const SEO_DATA: Record<string, { title: string; description: string }> = {
     title: "Nosso Método | Gratia Plena",
     description: "Conheça a metodologia da Gratia Plena: do diagnóstico à escala, com foco em resultados e fidelidade ao propósito.",
   },
+  consultoria: {
+    title: "Agendar Consultoria | Gratia Plena",
+    description: "Preencha o formulário para agendar sua consultoria gratuita e elevar sua presença digital com estratégia e propósito.",
+  },
+};
+
+const ScrollToTop = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const toggleVisibility = () => {
+      if (window.pageYOffset > 500) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    };
+
+    window.addEventListener("scroll", toggleVisibility);
+    return () => window.removeEventListener("scroll", toggleVisibility);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <AnimatePresence>
+      {isVisible && (
+        <motion.button
+          initial={{ opacity: 0, scale: 0.5, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.5, y: 20 }}
+          onClick={scrollToTop}
+          className="fixed bottom-8 right-8 z-50 w-14 h-14 bg-brand-deep text-brand-beige rounded-2xl shadow-2xl flex items-center justify-center hover:bg-brand-gold hover:text-brand-deep transition-all group border border-brand-beige/10"
+        >
+          <ArrowUp size={24} className="group-hover:-translate-y-1 transition-transform" />
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
 };
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState("home");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   // Scroll to top and update SEO on page change
   useEffect(() => {
@@ -999,6 +1516,18 @@ export default function App() {
   }, [currentPage]);
 
   const renderPage = () => {
+    if (currentPage === "login") {
+      return <Login onLogin={() => { setIsAuthenticated(true); setCurrentPage("dashboard"); }} />;
+    }
+    
+    if (currentPage === "dashboard") {
+      if (!isAuthenticated) {
+        setCurrentPage("login");
+        return null;
+      }
+      return <Dashboard onLogout={() => { setIsAuthenticated(false); setCurrentPage("home"); }} />;
+    }
+
     switch (currentPage) {
       case "sobre":
         return (
@@ -1062,6 +1591,8 @@ export default function App() {
             </section>
           </motion.div>
         );
+      case "consultoria":
+        return <ConsultoriaForm onBack={() => setCurrentPage("home")} />;
       case "contato":
         return (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -1100,7 +1631,7 @@ export default function App() {
             <Cases />
             <Testimonials />
             <FAQ />
-            <CTA currentPage={currentPage} />
+            <CTA currentPage={currentPage} onNavigate={setCurrentPage} />
           </>
         );
     }
@@ -1115,6 +1646,7 @@ export default function App() {
         </AnimatePresence>
       </main>
       <Footer onNavigate={setCurrentPage} />
+      <ScrollToTop />
     </div>
   );
 }
